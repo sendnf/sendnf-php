@@ -8851,7 +8851,7 @@
           "Login, segurança e chaves (painel)"
         ],
         "summary": "Criar conta",
-        "description": "Cria a conta e entra. Envia o link para confirmar o e-mail: até confirmar, a conta não cria chave de API, não envia certificado e não emite nota.",
+        "description": "Cria a conta e entra. Envia o link para confirmar o e-mail: até confirmar, a conta não cria chave de API, não envia certificado e não emite nota. A senha é opcional: sem ela, o mesmo e-mail traz o link para criar a senha (7 dias), e entrar com senha antes disso responde password_pending.",
         "security": [
           {
             "session": []
