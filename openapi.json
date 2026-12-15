@@ -2694,7 +2694,7 @@
           "Notas"
         ],
         "summary": "Conferir NFS-e antes de enviar",
-        "description": "Monta a nota sem transmitir: confere empresa, certificado, rota da cidade e código de serviço e, com certificado, valida no layout oficial. Mesmo corpo de POST /v1/nfse.",
+        "description": "Monta a nota sem transmitir: confere empresa, certificado, rota da cidade e código de serviço e, com certificado, valida no layout oficial. Mesmo corpo de POST /v1/nfse. Em origins, de onde veio cada valor (chave = caminho do campo na resposta): informado (no pedido), configuracao (configuração salva da empresa), lei (fórmula da lei, com a base legal em basis) ou sugestao (escolha do motor, com a fonte em reference e a data em date). Só metadado: não muda nenhum valor.",
         "security": [
           {
             "apiKey": []
@@ -2745,7 +2745,71 @@
                     "total": 50000
                   },
                   "taxes": {
-                    "iss": 1000
+                    "regime": "simples",
+                    "iss_rate_bp": null,
+                    "iss_rate_source": "empresa",
+                    "iss_withheld": false,
+                    "withheld": {
+                      "irrf": 0,
+                      "pis": 0,
+                      "cofins": 0,
+                      "csll": 0,
+                      "inss": 0,
+                      "total": 0
+                    },
+                    "iss_withheld_cents": null,
+                    "net_amount": 50000,
+                    "approximate_taxes_percent": null,
+                    "ibs_cbs": {
+                      "cst": "000",
+                      "class_trib": "000001",
+                      "operation_code": "030101",
+                      "nbs": "126021000"
+                    },
+                    "service_city": {
+                      "ibge_city_code": "3548906",
+                      "name": "São Carlos",
+                      "uf": "SP"
+                    },
+                    "iss_due_city": {
+                      "ibge_city_code": "3548906",
+                      "name": "São Carlos",
+                      "uf": "SP"
+                    },
+                    "iss_due_basis": "provider",
+                    "iss_due_legal": "LC 116/2003, art. 3º, caput"
+                  },
+                  "origins": {
+                    "totals.total": {
+                      "source": "lei",
+                      "reference": "valor dos serviços menos os descontos"
+                    },
+                    "taxes.net_amount": {
+                      "source": "lei",
+                      "reference": "base menos as retenções"
+                    },
+                    "taxes.service_city": {
+                      "source": "configuracao",
+                      "reference": "município do cadastro"
+                    },
+                    "taxes.iss_due_city": {
+                      "source": "lei",
+                      "basis": "LC 116/2003, art. 3º, caput",
+                      "reference": "município de incidência do ISS"
+                    },
+                    "taxes.ibs_cbs.nbs": {
+                      "source": "sugestao",
+                      "reference": "NBS padrão do código de serviço (Anexo VIII v1.02.00)",
+                      "date": "2026-12-03"
+                    },
+                    "taxes.ibs_cbs.class_trib": {
+                      "source": "sugestao",
+                      "reference": "correlação código de serviço x NBS (Anexo VIII v1.02.00)"
+                    },
+                    "taxes.ibs_cbs.cst": {
+                      "source": "sugestao",
+                      "reference": "correlação código de serviço x NBS (Anexo VIII v1.02.00)"
+                    }
                   },
                   "xml": "<DPS xmlns=\"http://www.sped.fazenda.gov.br/nfse\" versao=\"1.01\">…</DPS>"
                 }
@@ -2929,7 +2993,71 @@
                       "total": 50000
                     },
                     "taxes": {
-                      "iss": 1000
+                      "regime": "simples",
+                      "iss_rate_bp": null,
+                      "iss_rate_source": "empresa",
+                      "iss_withheld": false,
+                      "withheld": {
+                        "irrf": 0,
+                        "pis": 0,
+                        "cofins": 0,
+                        "csll": 0,
+                        "inss": 0,
+                        "total": 0
+                      },
+                      "iss_withheld_cents": null,
+                      "net_amount": 50000,
+                      "approximate_taxes_percent": null,
+                      "ibs_cbs": {
+                        "cst": "000",
+                        "class_trib": "000001",
+                        "operation_code": "030101",
+                        "nbs": "126021000"
+                      },
+                      "service_city": {
+                        "ibge_city_code": "3548906",
+                        "name": "São Carlos",
+                        "uf": "SP"
+                      },
+                      "iss_due_city": {
+                        "ibge_city_code": "3548906",
+                        "name": "São Carlos",
+                        "uf": "SP"
+                      },
+                      "iss_due_basis": "provider",
+                      "iss_due_legal": "LC 116/2003, art. 3º, caput"
+                    },
+                    "origins": {
+                      "totals.total": {
+                        "source": "lei",
+                        "reference": "valor dos serviços menos os descontos"
+                      },
+                      "taxes.net_amount": {
+                        "source": "lei",
+                        "reference": "base menos as retenções"
+                      },
+                      "taxes.service_city": {
+                        "source": "configuracao",
+                        "reference": "município do cadastro"
+                      },
+                      "taxes.iss_due_city": {
+                        "source": "lei",
+                        "basis": "LC 116/2003, art. 3º, caput",
+                        "reference": "município de incidência do ISS"
+                      },
+                      "taxes.ibs_cbs.nbs": {
+                        "source": "sugestao",
+                        "reference": "NBS padrão do código de serviço (Anexo VIII v1.02.00)",
+                        "date": "2026-12-03"
+                      },
+                      "taxes.ibs_cbs.class_trib": {
+                        "source": "sugestao",
+                        "reference": "correlação código de serviço x NBS (Anexo VIII v1.02.00)"
+                      },
+                      "taxes.ibs_cbs.cst": {
+                        "source": "sugestao",
+                        "reference": "correlação código de serviço x NBS (Anexo VIII v1.02.00)"
+                      }
                     },
                     "xml": "<DPS xmlns=\"http://www.sped.fazenda.gov.br/nfse\" versao=\"1.01\">…</DPS>"
                   }
@@ -3011,7 +3139,28 @@
                         "method": "pix",
                         "amountCents": 9980
                       }
+                    ],
+                    "ibs_cbs": [
+                      {
+                        "item": "item-1",
+                        "cst": "000",
+                        "classTrib": "000001"
+                      }
                     ]
+                  },
+                  "origins": {
+                    "totals.total": {
+                      "source": "lei",
+                      "reference": "soma dos itens menos os descontos"
+                    },
+                    "taxes.ibs_cbs[0].classTrib": {
+                      "source": "sugestao",
+                      "reference": "tributação integral (000001) quando o item não informa o cClassTrib"
+                    },
+                    "taxes.ibs_cbs[0].cst": {
+                      "source": "sugestao",
+                      "reference": "tributação integral (000001) quando o item não informa o cClassTrib"
+                    }
                   },
                   "xml": "<NFe xmlns=\"http://www.portalfiscal.inf.br/nfe\">…</NFe>"
                 }
@@ -3275,6 +3424,15 @@
                     "freight_cents": 3000,
                     "insurance_cents": 0,
                     "other_cents": 0
+                  },
+                  "origins": {
+                    "totals.total": {
+                      "source": "lei",
+                      "reference": "produtos menos descontos, mais frete, seguro e outras despesas"
+                    },
+                    "taxes.freight_cents": {
+                      "source": "informado"
+                    }
                   },
                   "xml": "<NFe xmlns=\"http://www.portalfiscal.inf.br/nfe\">…</NFe>"
                 }
@@ -6212,7 +6370,71 @@
                       "total": 50000
                     },
                     "taxes": {
-                      "iss": 1000
+                      "regime": "simples",
+                      "iss_rate_bp": null,
+                      "iss_rate_source": "empresa",
+                      "iss_withheld": false,
+                      "withheld": {
+                        "irrf": 0,
+                        "pis": 0,
+                        "cofins": 0,
+                        "csll": 0,
+                        "inss": 0,
+                        "total": 0
+                      },
+                      "iss_withheld_cents": null,
+                      "net_amount": 50000,
+                      "approximate_taxes_percent": null,
+                      "ibs_cbs": {
+                        "cst": "000",
+                        "class_trib": "000001",
+                        "operation_code": "030101",
+                        "nbs": "126021000"
+                      },
+                      "service_city": {
+                        "ibge_city_code": "3548906",
+                        "name": "São Carlos",
+                        "uf": "SP"
+                      },
+                      "iss_due_city": {
+                        "ibge_city_code": "3548906",
+                        "name": "São Carlos",
+                        "uf": "SP"
+                      },
+                      "iss_due_basis": "provider",
+                      "iss_due_legal": "LC 116/2003, art. 3º, caput"
+                    },
+                    "origins": {
+                      "totals.total": {
+                        "source": "lei",
+                        "reference": "valor dos serviços menos os descontos"
+                      },
+                      "taxes.net_amount": {
+                        "source": "lei",
+                        "reference": "base menos as retenções"
+                      },
+                      "taxes.service_city": {
+                        "source": "configuracao",
+                        "reference": "município do cadastro"
+                      },
+                      "taxes.iss_due_city": {
+                        "source": "lei",
+                        "basis": "LC 116/2003, art. 3º, caput",
+                        "reference": "município de incidência do ISS"
+                      },
+                      "taxes.ibs_cbs.nbs": {
+                        "source": "sugestao",
+                        "reference": "NBS padrão do código de serviço (Anexo VIII v1.02.00)",
+                        "date": "2026-12-03"
+                      },
+                      "taxes.ibs_cbs.class_trib": {
+                        "source": "sugestao",
+                        "reference": "correlação código de serviço x NBS (Anexo VIII v1.02.00)"
+                      },
+                      "taxes.ibs_cbs.cst": {
+                        "source": "sugestao",
+                        "reference": "correlação código de serviço x NBS (Anexo VIII v1.02.00)"
+                      }
                     },
                     "xml": "<DPS xmlns=\"http://www.sped.fazenda.gov.br/nfse\" versao=\"1.01\">…</DPS>"
                   }

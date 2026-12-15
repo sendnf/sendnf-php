@@ -17,6 +17,7 @@ namespace SendNF;
  * @phpstan-type DocumentStatus 'pending'|'processing'|'authorized'|'rejected'|'contingency'|'blocked'|'failed'|'cancel_requested'|'cancelled'
  * @phpstan-type Guide array{key: string, title: string, summary: string, steps: list<string>, who_has: string, links: list<array{label: string, url: string}>, ...}
  * @phpstan-type Problem array{code: string, message: string, field: string|null, blocking: bool, guide: Guide|null}
+ * @phpstan-type ValueOrigin array{source: 'informado'|'configuracao'|'lei'|'sugestao', basis?: string, reference?: string, date?: string}
  * @phpstan-type Assessment array{
  *     ok: bool,
  *     route: array{system: 'nacional'|'municipal', provider: string|null, reason: string}|null,
@@ -25,6 +26,7 @@ namespace SendNF;
  *     warnings: list<Problem>,
  *     totals: array{gross: int, discount: int, total: int},
  *     taxes: array<string, mixed>,
+ *     origins: array<string, ValueOrigin>,
  *     xml: string|null
  * }
  * @phpstan-type DocumentItem array{description: string, quantity: int|float, amount: int, discount: int, code?: string|null, ncm?: string, cfop?: string, csosn?: string}
