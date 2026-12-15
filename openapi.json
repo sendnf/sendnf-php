@@ -38,7 +38,7 @@
     },
     {
       "name": "Aprovação humana",
-      "description": "Trava no servidor para agentes e integrações: com ela ligada (pela empresa, pela chave ou, por padrão, em toda chave usada pelo MCP), POST /v1/nfse, /v1/nfce, /v1/documents/{id}/cancel e /substitute respondem 202 com um rascunho pending_approval (validado como na emissão, com prévia em PDF) em vez de emitir. Nada vai à Receita, à prefeitura nem à SEFAZ até uma pessoa aprovar: no painel (Aprovações), pelo link seguro enviado ao aprovador por e-mail ou WhatsApp, ou com uma chave de aprovador (can_approve), nunca a mesma que pediu. Aprovado = emite e manda note.approved; recusado = note.rejected com o motivo; sem decisão em 7 dias, expired. Cada decisão guarda quem, quando e o IP."
+      "description": "Trava no servidor para agentes e integrações, ligada por padrão: toda chave de API e conexão MCP nova (approval: default) e toda empresa nova (approval_required: null) começam com ela; um administrador desliga no painel pela chave (approval: off) ou pela empresa (approval_required: false), e cada mudança fica registrada na auditoria. Chaves e empresas criadas antes de 15/12/2026 ficaram como estavam. Uma trava explícita vence o desligado: empresa com approval_required: true pede de toda chave, até da off, e chave em required pede até na empresa desligada. Com ela ligada, POST /v1/nfse, /v1/nfce, /v1/nfe, /v1/documents/{id}/cancel e /substitute respondem 202 com um rascunho pending_approval (validado como na emissão, com prévia em PDF) em vez de emitir. Nada vai à Receita, à prefeitura nem à SEFAZ até uma pessoa aprovar: no painel (Aprovações), pelo link seguro enviado ao aprovador por e-mail ou WhatsApp, ou com uma chave de aprovador (can_approve), nunca a mesma que pediu. Aprovado = emite e manda note.approved; recusado = note.rejected com o motivo; sem decisão em 7 dias, expired. Cada decisão guarda quem, quando e o IP."
     },
     {
       "name": "Conta e uso",
@@ -7010,8 +7010,8 @@
         "tags": [
           "Aprovação humana"
         ],
-        "summary": "A empresa exige aprovação?",
-        "description": "approval_required: true faz toda chave e o MCP criarem rascunho para esta empresa.",
+        "summary": "Aprovação humana da empresa",
+        "description": "approval_required: null (padrão; empresa nova nasce assim) deixa a chave decidir: a chave nova (default) cria rascunho, a chave off emite direto. true exige de toda chave e do MCP; false desliga (só a chave em required pede). approval traz o mesmo em palavras: default, required ou off.",
         "security": [
           {
             "apiKey": []
@@ -7036,7 +7036,8 @@
               "application/json": {
                 "example": {
                   "company_id": "0192f1b0-6c2e-7d10-9a4e-5b8c3d2e1f00",
-                  "approval_required": true
+                  "approval_required": null,
+                  "approval": "default"
                 }
               }
             }
@@ -7058,8 +7059,8 @@
         "tags": [
           "Login, segurança e chaves (painel)"
         ],
-        "summary": "Exigir aprovação na empresa",
-        "description": "Só administrador no painel (uma chave nunca desliga a própria trava).",
+        "summary": "Aprovação humana da empresa",
+        "description": "Só administrador no painel (uma chave nunca desliga a própria trava). approval_required: true (exigir de toda chave), false (desligar) ou null (voltar ao padrão). A mudança fica registrada na auditoria (quem, de, para, IP e quando).",
         "security": [
           {
             "session": []
@@ -7082,7 +7083,7 @@
           "content": {
             "application/json": {
               "example": {
-                "approval_required": true
+                "approval_required": false
               }
             }
           }
@@ -7094,7 +7095,8 @@
               "application/json": {
                 "example": {
                   "company_id": "0192f1b0-6c2e-7d10-9a4e-5b8c3d2e1f00",
-                  "approval_required": true
+                  "approval_required": false,
+                  "approval": "off"
                 }
               }
             }
@@ -9682,7 +9684,7 @@
           "Login, segurança e chaves (painel)"
         ],
         "summary": "Criar chave",
-        "description": "Só administrador. company_id restringe a chave a uma empresa. O token volta só nesta resposta.",
+        "description": "Só administrador. company_id restringe a chave a uma empresa. A chave nasce com a aprovação humana ligada (approval: default); approval: off cria já desligada (fica na auditoria). O token volta só nesta resposta.",
         "security": [
           {
             "session": []
@@ -9712,6 +9714,8 @@
                   "mode": "test",
                   "prefix": "nt_test_ab12",
                   "company_id": null,
+                  "approval": "default",
+                  "can_approve": false,
                   "token": "nt_test_…"
                 }
               }
@@ -9737,7 +9741,7 @@
           "Login, segurança e chaves (painel)"
         ],
         "summary": "Aprovação da chave",
-        "description": "Só administrador. approval: default (aprovação só quando usada pelo MCP), required (sempre) ou off (nunca, salvo se a empresa exigir). can_approve: a chave pode aprovar rascunhos de outras chaves.",
+        "description": "Só administrador. approval: default (ligada, o padrão de toda chave nova; não pede na empresa desligada), required (sempre, até na empresa desligada) ou off (desligada; pede só se a empresa exigir). A mudança fica registrada na auditoria. can_approve: a chave pode aprovar rascunhos de outras chaves.",
         "security": [
           {
             "session": []
