@@ -1,0 +1,72 @@
+{
+    "name": "sendnf/sendnf-php",
+    "description": "Cliente PHP oficial da API do SendNF: emita NFS-e, NFC-e e NF-e (nota fiscal eletrônica) pelo seu ERP ou sistema, com pré-emissão, webhooks assinados e ambiente de teste.",
+    "type": "library",
+    "keywords": [
+        "nfse",
+        "nfs-e",
+        "nota fiscal",
+        "nota fiscal eletronica",
+        "nfe",
+        "nfce",
+        "emissor",
+        "sefaz",
+        "api",
+        "sdk",
+        "brasil",
+        "reforma tributaria",
+        "ibs",
+        "cbs"
+    ],
+    "homepage": "https://github.com/sendnf/sendnf-php",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "SendNF",
+            "email": "suporte@sendnf.com",
+            "homepage": "https://sendnf.com"
+        }
+    ],
+    "support": {
+        "email": "suporte@sendnf.com",
+        "docs": "https://sendnf.com/desenvolvedores/api/",
+        "issues": "https://github.com/sendnf/sendnf-php/issues",
+        "source": "https://github.com/sendnf/sendnf-php"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "guzzlehttp/guzzle": "^7.5",
+        "guzzlehttp/psr7": "^2.4.5",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "SendNF\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SendNF\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G"
+    },
+    "scripts-descriptions": {
+        "test": "Testes unitários e o contrato com o OpenAPI da API (SENDNF_OPENAPI ou bun scripts/openapi-json.ts na raiz do monorepo).",
+        "analyse": "Análise estática (PHPStan, nível máximo), inclusive os shapes das respostas."
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,8 @@
+# Análise estática do pacote: tipos, phpdoc e os shapes das respostas (src/Types.php).
+# Nível 8: o JSON da API entra como mixed e sai com o shape declarado, como o `json as T` do SDK TypeScript.
+parameters:
+    level: 8
+    phpVersion: 80100
+    paths:
+        - src
+        - tests

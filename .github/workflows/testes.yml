@@ -1,0 +1,40 @@
+# Testes do pacote a cada sincronização do espelho (runner hospedado: grátis em repositório público). O contrato com o
+# OpenAPI lê o openapi.json da raiz, atualizado a cada sincronização. Publicação: o Packagist lê as tags vX.Y.Z daqui
+# pelo webhook do GitHub (não há workflow de publicação).
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: "8.1"
+            deps: lowest
+          - php: "8.4"
+            deps: highest
+    env:
+      SENDNF_OPENAPI: ${{ github.workspace }}/openapi.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --strict
+      - run: composer update --no-interaction --no-progress ${{ matrix.deps == 'lowest' && '--prefer-lowest --prefer-stable' || '' }}
+      - run: vendor/bin/phpunit
+      - run: composer analyse
+        if: matrix.deps == 'highest'
