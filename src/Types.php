@@ -73,6 +73,7 @@ namespace SendNF;
  *     next_attempt_at: string|null,
  *     last_error: array{message: string, at: string|null}|null,
  *     urls: array{pdf: string|null, xml: string|null, cancellation_xml: string|null, public_query: string|null, pdf_public?: string|null, xml_public?: string|null, public_expires_at?: string|null},
+ *     fields_not_sent?: list<array{field: string, label: string, reason: string}>,
  *     delivered_at?: string|null,
  *     authorized_at: string|null,
  *     cancelled_at: string|null,

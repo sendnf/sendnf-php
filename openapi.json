@@ -2711,7 +2711,14 @@
                 "taker": {
                   "document": "529.982.247-25",
                   "name": "Maria Silva",
-                  "email": "maria@exemplo.com"
+                  "email": "maria@exemplo.com",
+                  "municipal_registration": "1234567"
+                },
+                "intermediary": {
+                  "document": "11.444.777/0001-61",
+                  "name": "Agência Exemplo Ltda",
+                  "municipal_registration": "7654321",
+                  "email": "contato@agencia.exemplo.com"
                 },
                 "items": [
                   {
@@ -2719,7 +2726,13 @@
                     "unit_amount": 50000
                   }
                 ],
-                "iss_rate": 200
+                "iss_rate": 200,
+                "order_number": "PED-4512",
+                "order_items": [
+                  "01"
+                ],
+                "document_reference": "Contrato 2026/15",
+                "additional_info": "Contrato 2026/15. Pagamento por boleto."
               }
             }
           }
@@ -2836,7 +2849,7 @@
           "Notas"
         ],
         "summary": "Emitir nota fiscal de serviço (NFS-e)",
-        "description": "Cria a NFS-e e transmite. Valores em centavos; iss_rate em centésimos de % (200 = 2%). Retenções só com tomador CNPJ. Se faltar algo da empresa, a nota fica blocked e volta para a fila sozinha quando o dado chega. Com a aprovação humana ligada, responde 202 com um rascunho pending_approval (veja Aprovação humana) e não emite. No modo Teste (nt_test_), quando o ambiente de teste do governo não atende a empresa ou o município, a nota termina SIMULADA por padrão (simulation: \"allow\"). Para receber a falha no lugar, envie \"simulation\": \"never\" no corpo: a nota fica rejected com o código do governo e failure_code (cnc_missing_in_test, municipality_missing_in_test ou registry_missing_in_test) ou, se o governo recusar por outro motivo (inclusive resposta ilegível), government_test_rejected. Como reconhecer uma simulação: simulation = true, simulation_notice preenchido, access_key começando com SIMULACAO- e nfse_number com SIM-, urls.public_query nulo e o evento document.simulated na linha do tempo (GET /v1/documents/{id}/events). Em produção nunca há simulação e o campo é ignorado.",
+        "description": "Cria a NFS-e e transmite. Valores em centavos; iss_rate em centésimos de % (200 = 2%). Retenções só com tomador CNPJ. Se faltar algo da empresa, a nota fica blocked e volta para a fila sozinha quando o dado chega. Com a aprovação humana ligada, responde 202 com um rascunho pending_approval (veja Aprovação humana) e não emite. No modo Teste (nt_test_), quando o ambiente de teste do governo não atende a empresa ou o município, a nota termina SIMULADA por padrão (simulation: \"allow\"). Para receber a falha no lugar, envie \"simulation\": \"never\" no corpo: a nota fica rejected com o código do governo e failure_code (cnc_missing_in_test, municipality_missing_in_test ou registry_missing_in_test) ou, se o governo recusar por outro motivo (inclusive resposta ilegível), government_test_rejected. Como reconhecer uma simulação: simulation = true, simulation_notice preenchido, access_key começando com SIMULACAO- e nfse_number com SIM-, urls.public_query nulo e o evento document.simulated na linha do tempo (GET /v1/documents/{id}/events). Em produção nunca há simulação e o campo é ignorado. Campos opcionais da nota: taker.municipal_registration (inscrição municipal do tomador, só no Brasil e com CPF/CNPJ: de 1 a 15 letras ou números, pontos, traços, barras e espaços são tirados); intermediary (intermediário do serviço, quem intermediou a prestação: document com CPF/CNPJ no Brasil ou nif/no_nif_reason no exterior, name, municipal_registration, email, phone e address; nunca a própria empresa nem o tomador); additional_info (informações complementares, até 2.000 caracteres, quebras de linha viram espaço); order_number (número do pedido do cliente, até 60 caracteres: no Sistema Nacional vai em infoCompl/xPed, no Emissor Nacional com o certificado do escritório vai no campo \"Número do pedido\" da tela, e nas prefeituras como \"Pedido: X\" nas informações complementares ou no fim da discriminação; order_items, os itens desse pedido (até 99, cada um até 60: gItemPed/xItemPed), e document_reference, o documento que subsidia a nota (contrato, chave ou número de outra nota, até 255: docRef), vão do mesmo jeito; acima do limite a nota para, nunca sai cortado; a reference continua só no SendNF). No Sistema Nacional vão em toma/IM, interm e infoCompl/xInfComp. Onde a forma de emissão da empresa não leva um deles (por exemplo o portal da Prefeitura de São Paulo com o certificado do escritório), a prévia avisa em warnings (códigos campo_fora_*) e nada é descartado em silêncio.",
         "security": [
           {
             "apiKey": []
@@ -2874,7 +2887,14 @@
                 "taker": {
                   "document": "529.982.247-25",
                   "name": "Maria Silva",
-                  "email": "maria@exemplo.com"
+                  "email": "maria@exemplo.com",
+                  "municipal_registration": "1234567"
+                },
+                "intermediary": {
+                  "document": "11.444.777/0001-61",
+                  "name": "Agência Exemplo Ltda",
+                  "municipal_registration": "7654321",
+                  "email": "contato@agencia.exemplo.com"
                 },
                 "items": [
                   {
@@ -2882,7 +2902,13 @@
                     "unit_amount": 50000
                   }
                 ],
-                "iss_rate": 200
+                "iss_rate": 200,
+                "order_number": "PED-4512",
+                "order_items": [
+                  "01"
+                ],
+                "document_reference": "Contrato 2026/15",
+                "additional_info": "Contrato 2026/15. Pagamento por boleto."
               }
             }
           }
@@ -3948,7 +3974,7 @@
           "Notas"
         ],
         "summary": "Ver nota",
-        "description": "Status e detalhes da nota, com as tentativas de envio (attempts, max_attempts, next_attempt_at, last_error) e as regras de cancelamento.",
+        "description": "Status e detalhes da nota, com as tentativas de envio (attempts, max_attempts, next_attempt_at, last_error) e as regras de cancelamento. fields_not_sent lista o que foi preenchido e não foi para a nota naquela forma de emissão (field: o campo do pedido; label: o campo em palavras simples; reason: o porquê), em qualquer rota: os avisos de campo da prévia guardados na criação e o contato do cliente que o Emissor Nacional não aceitou. Nota que saiu completa: lista vazia. Só no detalhe da nota (e no cancelamento); a listagem e os webhooks não trazem o campo.",
         "security": [
           {
             "apiKey": []
@@ -4055,7 +4081,14 @@
                   "cancelled_at": null,
                   "archived_at": null,
                   "created_at": "2026-10-20T14:32:01.000Z",
-                  "updated_at": "2026-10-20T14:32:05.000Z"
+                  "updated_at": "2026-10-20T14:32:05.000Z",
+                  "fields_not_sent": [
+                    {
+                      "field": "taker.phone",
+                      "label": "telefone do cliente",
+                      "reason": "O telefone do cliente não vai na nota pelo Emissor Nacional: ele precisa ter de 6 a 20 números (DDD e número)."
+                    }
+                  ]
                 }
               }
             }
@@ -6016,7 +6049,8 @@
                     "taker": {
                       "document": "529.982.247-25",
                       "name": "Maria Silva",
-                      "email": "maria@exemplo.com"
+                      "email": "maria@exemplo.com",
+                      "municipal_registration": "1234567"
                     },
                     "items": [
                       {
@@ -6084,7 +6118,14 @@
                     "taker": {
                       "document": "529.982.247-25",
                       "name": "Maria Silva",
-                      "email": "maria@exemplo.com"
+                      "email": "maria@exemplo.com",
+                      "municipal_registration": "1234567"
+                    },
+                    "intermediary": {
+                      "document": "11.444.777/0001-61",
+                      "name": "Agência Exemplo Ltda",
+                      "municipal_registration": "7654321",
+                      "email": "contato@agencia.exemplo.com"
                     },
                     "items": [
                       {
@@ -6092,7 +6133,13 @@
                         "unit_amount": 50000
                       }
                     ],
-                    "iss_rate": 200
+                    "iss_rate": 200,
+                    "order_number": "PED-4512",
+                    "order_items": [
+                      "01"
+                    ],
+                    "document_reference": "Contrato 2026/15",
+                    "additional_info": "Contrato 2026/15. Pagamento por boleto."
                   }
                 }
               }
@@ -6164,7 +6211,8 @@
                 "taker": {
                   "document": "529.982.247-25",
                   "name": "Maria Silva",
-                  "email": "maria@exemplo.com"
+                  "email": "maria@exemplo.com",
+                  "municipal_registration": "1234567"
                 },
                 "items": [
                   {
