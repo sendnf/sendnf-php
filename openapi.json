@@ -2944,7 +2944,8 @@
                   "taker": {
                     "document": "52998224725",
                     "name": "Maria Silva",
-                    "email": "maria@exemplo.com"
+                    "email": "maria@exemplo.com",
+                    "phone": "11987654321"
                   },
                   "items": [
                     {
@@ -3886,7 +3887,8 @@
                       "taker": {
                         "document": "52998224725",
                         "name": "Maria Silva",
-                        "email": "maria@exemplo.com"
+                        "email": "maria@exemplo.com",
+                        "phone": "11987654321"
                       },
                       "items": [
                         {
@@ -4023,7 +4025,8 @@
                   "taker": {
                     "document": "52998224725",
                     "name": "Maria Silva",
-                    "email": "maria@exemplo.com"
+                    "email": "maria@exemplo.com",
+                    "phone": "11987654321"
                   },
                   "items": [
                     {
@@ -5440,7 +5443,8 @@
                     "taker": {
                       "document": "52998224725",
                       "name": "Maria Silva",
-                      "email": "maria@exemplo.com"
+                      "email": "maria@exemplo.com",
+                      "phone": "11987654321"
                     },
                     "items": [
                       {
@@ -5586,7 +5590,8 @@
                     "taker": {
                       "document": "52998224725",
                       "name": "Maria Silva",
-                      "email": "maria@exemplo.com"
+                      "email": "maria@exemplo.com",
+                      "phone": "11987654321"
                     },
                     "items": [
                       {
@@ -5732,7 +5737,8 @@
                     "taker": {
                       "document": "52998224725",
                       "name": "Maria Silva",
-                      "email": "maria@exemplo.com"
+                      "email": "maria@exemplo.com",
+                      "phone": "11987654321"
                     },
                     "items": [
                       {
@@ -5880,7 +5886,8 @@
                     "taker": {
                       "document": "52998224725",
                       "name": "Maria Silva",
-                      "email": "maria@exemplo.com"
+                      "email": "maria@exemplo.com",
+                      "phone": "11987654321"
                     },
                     "items": [
                       {
@@ -6257,7 +6264,8 @@
                   "taker": {
                     "document": "52998224725",
                     "name": "Maria Silva",
-                    "email": "maria@exemplo.com"
+                    "email": "maria@exemplo.com",
+                    "phone": "11987654321"
                   },
                   "items": [
                     {
@@ -6342,7 +6350,8 @@
                     "taker": {
                       "document": "52998224725",
                       "name": "Maria Silva",
-                      "email": "maria@exemplo.com"
+                      "email": "maria@exemplo.com",
+                      "phone": "11987654321"
                     },
                     "items": [
                       {
@@ -6887,7 +6896,8 @@
                     "taker": {
                       "document": "52998224725",
                       "name": "Maria Silva",
-                      "email": "maria@exemplo.com"
+                      "email": "maria@exemplo.com",
+                      "phone": "11987654321"
                     },
                     "items": [
                       {

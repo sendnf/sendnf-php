@@ -53,7 +53,7 @@ namespace SendNF;
  *     contingency: bool,
  *     total: int,
  *     currency: 'BRL',
- *     taker: array{document: string|null, name: string, email: string|null}|null,
+ *     taker: array{document: string|null, name: string, email: string|null, phone?: string|null}|null,
  *     items: list<DocumentItem>,
  *     nfe?: array{nature_of_operation: string, recipient: array{document: string, name: string, ...}, freight: int, insurance: int, other_expenses: int, transport: array<string, mixed>|null, additional_info: string|null}|null,
  *     service: array{service_code: string|null, nbs_code: string|null, class_trib_code: string|null, iss_rate: int|null, service_city_code?: string|null, iss_withheld?: bool}|null,
