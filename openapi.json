@@ -9047,7 +9047,7 @@
           "Catálogos públicos"
         ],
         "summary": "Funciona na minha cidade?",
-        "description": "Se o SendNF atende a cidade e por qual sistema.",
+        "description": "Se o SendNF atende a cidade e por qual sistema. `system` é o sistema da prefeitura; a rota da nota depende do regime e vem em `by_regime` (hoje): na cidade com sistema próprio, MEI e Simples Nacional emitem pelo Emissor Nacional (Simples desde 01/11/2026) e Lucro Presumido e Real pela prefeitura. Com `regime`, a rota desse regime vem também em `route`.",
         "security": [],
         "parameters": [
           {
@@ -9055,7 +9055,17 @@
             "in": "path",
             "required": true,
             "description": "Código IBGE da cidade (7 dígitos)",
-            "example": "3548906",
+            "example": "4109401",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "regime",
+            "in": "query",
+            "required": false,
+            "description": "mei, simples, presumido, real ou normal: devolve a rota desse regime em `route`",
+            "example": "simples",
             "schema": {
               "type": "string"
             }
@@ -9067,10 +9077,44 @@
             "content": {
               "application/json": {
                 "example": {
-                  "ibge_city_code": "3548906",
+                  "ibge_city_code": "4109401",
+                  "on": "2026-12-19",
                   "served": true,
-                  "system": "nacional",
-                  "provider": null
+                  "system": "municipal",
+                  "provider": "IPM",
+                  "by_regime": {
+                    "mei": {
+                      "system": "nacional",
+                      "provider": null,
+                      "reason": "MEI emite sempre pelo Emissor Nacional da NFS-e (obrigatório em todo o país desde 09/2023)."
+                    },
+                    "simples": {
+                      "system": "nacional",
+                      "provider": null,
+                      "reason": "Resolução CGSN nº 191/2026: ME e EPP do Simples Nacional emitem NFS-e pelo Sistema Nacional."
+                    },
+                    "presumido": {
+                      "system": "municipal",
+                      "provider": "IPM",
+                      "reason": "A prefeitura emite pelo sistema próprio (IPM)."
+                    },
+                    "real": {
+                      "system": "municipal",
+                      "provider": "IPM",
+                      "reason": "A prefeitura emite pelo sistema próprio (IPM)."
+                    },
+                    "normal": {
+                      "system": "municipal",
+                      "provider": "IPM",
+                      "reason": "A prefeitura emite pelo sistema próprio (IPM)."
+                    }
+                  },
+                  "tax_regime": "simples",
+                  "route": {
+                    "system": "nacional",
+                    "provider": null,
+                    "reason": "Resolução CGSN nº 191/2026: ME e EPP do Simples Nacional emitem NFS-e pelo Sistema Nacional."
+                  }
                 }
               }
             }
