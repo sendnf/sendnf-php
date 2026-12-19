@@ -1973,6 +1973,174 @@
         }
       }
     },
+    "/v1/companies/{id}/fiscal-profile/situations": {
+      "get": {
+        "operationId": "list-fiscal-situations",
+        "tags": [
+          "Empresas"
+        ],
+        "summary": "Situações fiscais confirmadas",
+        "description": "As situações fiscais que a empresa já confirmou (perfil fiscal), a mais recente primeiro, com os valores e a vigência de cada uma. vigencia_fim null é a que vale hoje.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id da empresa (GET /v1/companies)",
+            "example": "0192f1b0-6c2e-7d10-9a4e-5b8c3d2e1f00",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "0192f3a0-0000-7000-8000-000000000020",
+                      "situacao_hash": "3f1c0e5b7a9d4e2f8b6c1a0d9e7f5b3c",
+                      "situacao": {
+                        "documento": "nfe",
+                        "operacao": "venda",
+                        "cfopBase": "102",
+                        "crt": 1,
+                        "ufOrigem": "SP",
+                        "ufDestino": "MG",
+                        "consumidorFinal": false,
+                        "contribuinte": 1,
+                        "ncm": "61091000",
+                        "codigoServico": null,
+                        "cest": null
+                      },
+                      "parametros": {
+                        "icms.orig": 0
+                      },
+                      "vigencia_inicio": "2026-12-19",
+                      "vigencia_fim": null,
+                      "confirmado_em": "2026-12-19T14:00:00.000Z",
+                      "origem": "api"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "confirm-fiscal-situation",
+        "tags": [
+          "Empresas"
+        ],
+        "summary": "Confirmar situação fiscal",
+        "description": "Quando uma NF-e volta 422 fiscal_situation_unconfirmed, a resposta traz situacao, situacao_hash e campos_faltando. Mande aqui o mesmo objeto situacao e os valores de cada campo (icms.orig de 0 a 8; no Lucro Presumido ou Real também pis.cst e cofins.cst). A partir de hoje, as notas da empresa nessa mesma situação usam esses valores quando o pedido não informar. Confirmar de novo troca os valores e encerra a confirmação anterior.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id da empresa (GET /v1/companies)",
+            "example": "0192f1b0-6c2e-7d10-9a4e-5b8c3d2e1f00",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "situacao": {
+                  "documento": "nfe",
+                  "operacao": "venda",
+                  "cfopBase": "102",
+                  "crt": 1,
+                  "ufOrigem": "SP",
+                  "ufDestino": "MG",
+                  "consumidorFinal": false,
+                  "contribuinte": 1,
+                  "ncm": "61091000",
+                  "codigoServico": null,
+                  "cest": null
+                },
+                "situacao_hash": "3f1c0e5b7a9d4e2f8b6c1a0d9e7f5b3c",
+                "parametros": {
+                  "icms.orig": 0
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": "0192f3a0-0000-7000-8000-000000000020",
+                  "situacao_hash": "3f1c0e5b7a9d4e2f8b6c1a0d9e7f5b3c",
+                  "situacao": {
+                    "documento": "nfe",
+                    "operacao": "venda",
+                    "cfopBase": "102",
+                    "crt": 1,
+                    "ufOrigem": "SP",
+                    "ufDestino": "MG",
+                    "consumidorFinal": false,
+                    "contribuinte": 1,
+                    "ncm": "61091000",
+                    "codigoServico": null,
+                    "cest": null
+                  },
+                  "parametros": {
+                    "icms.orig": 0
+                  },
+                  "vigencia_inicio": "2026-12-19",
+                  "vigencia_fim": null,
+                  "confirmado_em": "2026-12-19T14:00:00.000Z",
+                  "origem": "api"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/invoices/read": {
       "post": {
         "operationId": "read-invoice",

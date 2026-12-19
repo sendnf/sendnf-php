@@ -50,6 +50,8 @@ final class ContractTest extends TestCase
         'list-service-settings' => 'configuração de serviço por empresa: request()',
         'save-service-setting' => 'idem',
         'delete-service-setting' => 'idem',
+        'list-fiscal-situations' => 'perfil fiscal por situação: a empresa confirma uma vez, quando a NF-e para com 422 fiscal_situation_unconfirmed (painel ou request())',
+        'confirm-fiscal-situation' => 'idem',
         'read-invoice' => 'leitura de XML avulso: request()',
         'lookup-cep' => 'consulta auxiliar do painel: request()',
         'lookup-cities' => 'idem',
