@@ -5062,7 +5062,7 @@
           "Notas"
         ],
         "summary": "Planilha modelo do lote",
-        "description": "A planilha modelo (xlsx; com format=csv, CSV; com format=json, só a lista de colunas). Uma linha por nota: CNPJ do emitente (vazio se a conta tem uma empresa só), CPF/CNPJ, nome e e-mail do tomador, código de serviço, descrição, valor, data de competência e referência; e, para o 99.05.01 (condomínio), vencimento original, tipo e valor da cobrança. É o mesmo arquivo do botão \"Baixar modelo\" do painel (Emitir em lote).",
+        "description": "A planilha modelo (xlsx; com format=csv, CSV; com format=json, só a lista de colunas). Uma linha por nota: CNPJ do emitente (vazio se a conta tem uma empresa só), CPF/CNPJ, nome, e-mail, telefone e endereço do tomador (CEP e número; sem ele, vai o da última nota do cliente ou o do cadastro do CNPJ), código de serviço, descrição, valor, data de competência e referência; e, para o 99.05.01 (condomínio), vencimento original, tipo e valor da cobrança. É o mesmo arquivo do botão \"Baixar modelo\" do painel (Emitir em lote).",
         "security": [
           {
             "apiKey": []
