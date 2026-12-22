@@ -297,6 +297,18 @@
                       "checked_at": "2026-10-20T14:32:05.000Z"
                     },
                     "certificate": null,
+                    "office_certificate": {
+                      "status": "procuracao",
+                      "reason": "nacional",
+                      "message": "A nota sai pelo certificado do escritório, para notas comuns.",
+                      "linked": false,
+                      "notices": [
+                        {
+                          "reason": "notas_especiais",
+                          "message": "Nota com retenção ou locação pode precisar de outro caminho."
+                        }
+                      ]
+                    },
                     "checklist": [
                       {
                         "key": "certificate",
@@ -565,6 +577,18 @@
                             "checked_at": "2026-10-20T14:32:05.000Z"
                           },
                           "certificate": null,
+                          "office_certificate": {
+                            "status": "procuracao",
+                            "reason": "nacional",
+                            "message": "A nota sai pelo certificado do escritório, para notas comuns.",
+                            "linked": false,
+                            "notices": [
+                              {
+                                "reason": "notas_especiais",
+                                "message": "Nota com retenção ou locação pode precisar de outro caminho."
+                              }
+                            ]
+                          },
                           "checklist": [
                             {
                               "key": "certificate",
@@ -722,6 +746,18 @@
                       "checked_at": "2026-10-20T14:32:05.000Z"
                     },
                     "certificate": null,
+                    "office_certificate": {
+                      "status": "procuracao",
+                      "reason": "nacional",
+                      "message": "A nota sai pelo certificado do escritório, para notas comuns.",
+                      "linked": false,
+                      "notices": [
+                        {
+                          "reason": "notas_especiais",
+                          "message": "Nota com retenção ou locação pode precisar de outro caminho."
+                        }
+                      ]
+                    },
                     "checklist": [
                       {
                         "key": "certificate",
@@ -866,6 +902,18 @@
                       "checked_at": "2026-10-20T14:32:05.000Z"
                     },
                     "certificate": null,
+                    "office_certificate": {
+                      "status": "procuracao",
+                      "reason": "nacional",
+                      "message": "A nota sai pelo certificado do escritório, para notas comuns.",
+                      "linked": false,
+                      "notices": [
+                        {
+                          "reason": "notas_especiais",
+                          "message": "Nota com retenção ou locação pode precisar de outro caminho."
+                        }
+                      ]
+                    },
                     "checklist": [
                       {
                         "key": "certificate",
@@ -1219,6 +1267,18 @@
                       "checked_at": "2026-10-20T14:32:05.000Z"
                     },
                     "certificate": null,
+                    "office_certificate": {
+                      "status": "procuracao",
+                      "reason": "nacional",
+                      "message": "A nota sai pelo certificado do escritório, para notas comuns.",
+                      "linked": false,
+                      "notices": [
+                        {
+                          "reason": "notas_especiais",
+                          "message": "Nota com retenção ou locação pode precisar de outro caminho."
+                        }
+                      ]
+                    },
                     "checklist": [
                       {
                         "key": "certificate",
@@ -1608,7 +1668,7 @@
           "Empresas"
         ],
         "summary": "Checklist da empresa",
-        "description": "O que falta para NFS-e e NFC-e, cada item com um guia de como conseguir o dado. government_test_transmission diz, antes de emitir no modo Teste, se o governo gera a nota de teste desta empresa: status available (a última nota de teste veio do governo), simulated (o Teste do governo não atende: a nota termina simulada, a menos que você envie simulation: \"never\") ou unknown (ainda sem nota de teste), com reason_code (cnc_missing_in_test, municipality_missing_in_test, registry_missing_in_test) e o motivo em reason.",
+        "description": "O que falta para NFS-e e NFC-e, cada item com um guia de como conseguir o dado. government_test_transmission diz, antes de emitir no modo Teste, se o governo gera a nota de teste desta empresa: status available (a última nota de teste veio do governo), simulated (o Teste do governo não atende: a nota termina simulada, a menos que você envie simulation: \"never\") ou unknown (ainda sem nota de teste), com reason_code (cnc_missing_in_test, municipality_missing_in_test, registry_missing_in_test) e o motivo em reason. office_certificate diz, com ou sem o certificado do escritório ligado, se a nota comum desta empresa sai pela procuração (procuracao), precisa do certificado A1 da própria empresa (precisa_a1) ou falta um dado (falta_dado), com o motivo em reason e message e os avisos em notices.",
         "security": [
           {
             "apiKey": []
@@ -1658,6 +1718,18 @@
                     "checked_at": "2026-10-20T14:32:05.000Z"
                   },
                   "certificate": null,
+                  "office_certificate": {
+                    "status": "procuracao",
+                    "reason": "nacional",
+                    "message": "A nota sai pelo certificado do escritório, para notas comuns.",
+                    "linked": false,
+                    "notices": [
+                      {
+                        "reason": "notas_especiais",
+                        "message": "Nota com retenção ou locação pode precisar de outro caminho."
+                      }
+                    ]
+                  },
                   "checklist": [
                     {
                       "key": "certificate",
@@ -2339,6 +2411,18 @@
                         "checked_at": "2026-10-20T14:32:05.000Z"
                       },
                       "certificate": null,
+                      "office_certificate": {
+                        "status": "procuracao",
+                        "reason": "nacional",
+                        "message": "A nota sai pelo certificado do escritório, para notas comuns.",
+                        "linked": false,
+                        "notices": [
+                          {
+                            "reason": "notas_especiais",
+                            "message": "Nota com retenção ou locação pode precisar de outro caminho."
+                          }
+                        ]
+                      },
                       "checklist": [
                         {
                           "key": "certificate",
@@ -2504,6 +2588,18 @@
                         "checked_at": "2026-10-20T14:32:05.000Z"
                       },
                       "certificate": null,
+                      "office_certificate": {
+                        "status": "procuracao",
+                        "reason": "nacional",
+                        "message": "A nota sai pelo certificado do escritório, para notas comuns.",
+                        "linked": false,
+                        "notices": [
+                          {
+                            "reason": "notas_especiais",
+                            "message": "Nota com retenção ou locação pode precisar de outro caminho."
+                          }
+                        ]
+                      },
                       "checklist": [
                         {
                           "key": "certificate",
