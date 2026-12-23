@@ -10680,6 +10680,203 @@
         }
       }
     },
+    "/v1/team": {
+      "get": {
+        "operationId": "list-team",
+        "tags": [
+          "Login, segurança e chaves (painel)"
+        ],
+        "summary": "Equipe da conta toda",
+        "description": "Só administrador da conta toda. Pessoas que veem e emitem as notas de todas as empresas (papel member, \"Pode emitir\", ou admin, \"Administrador\"), o dono e os convites ainda abertos.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "example": {
+                  "members": [
+                    {
+                      "user_id": "0192f0aa-1b2c-7d3e-8f40-5a6b7c8d9e10",
+                      "email": "funcionario@exemplo.com",
+                      "name": "Bruno",
+                      "role": "member",
+                      "since": "2026-12-17T13:00:00.000Z",
+                      "you": false
+                    }
+                  ],
+                  "invites": [
+                    {
+                      "id": "0192f0cc-6666-7000-8000-000000000009",
+                      "email": "auxiliar@exemplo.com",
+                      "name": "Carla",
+                      "role": "member",
+                      "expires_at": "2026-12-30T13:00:00.000Z",
+                      "created_at": "2026-12-23T13:00:00.000Z"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/team/invites": {
+      "post": {
+        "operationId": "invite-to-team",
+        "tags": [
+          "Login, segurança e chaves (painel)"
+        ],
+        "summary": "Convidar para a conta toda",
+        "description": "Só administrador da conta toda. Manda por e-mail o convite para a pessoa ver e emitir as notas de todas as empresas. role member (\"Pode emitir\", padrão) não mexe em plano, chaves, cobrança, webhooks nem equipe; admin cuida de tudo. Vale 7 dias; um convite novo para o mesmo e-mail cancela o anterior.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "email": "auxiliar@exemplo.com",
+                "name": "Carla",
+                "role": "member"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": "0192f0cc-6666-7000-8000-000000000009",
+                  "email": "auxiliar@exemplo.com",
+                  "name": "Carla",
+                  "role": "member",
+                  "expires_at": "2026-12-30T13:00:00.000Z",
+                  "created_at": "2026-12-23T13:00:00.000Z",
+                  "email_sent": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/team/invites/{inviteId}": {
+      "delete": {
+        "operationId": "revoke-team-invite",
+        "tags": [
+          "Login, segurança e chaves (painel)"
+        ],
+        "summary": "Cancelar convite da equipe",
+        "description": "Só administrador da conta toda. O link do convite deixa de valer.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "inviteId",
+            "in": "path",
+            "required": true,
+            "description": "Id do convite",
+            "example": "0192f0cc-6666-7000-8000-000000000009",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Sucesso"
+          },
+          "default": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/team/members/{userId}": {
+      "delete": {
+        "operationId": "remove-team-member",
+        "tags": [
+          "Login, segurança e chaves (painel)"
+        ],
+        "summary": "Tirar da equipe",
+        "description": "Só administrador da conta toda. A pessoa perde o acesso na hora (cada pedido confere o acesso de novo), as chaves que ela criou são revogadas e o WhatsApp dela para de emitir. O dono e a própria pessoa não podem ser removidos.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "description": "Id da pessoa",
+            "example": "0192f0aa-1b2c-7d3e-8f40-5a6b7c8d9e10",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Sucesso"
+          },
+          "default": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/auth/invite": {
       "get": {
         "operationId": "invite-info",
