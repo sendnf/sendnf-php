@@ -2213,6 +2213,216 @@
         }
       }
     },
+    "/v1/companies/{id}/ibs-cbs/codes/{code}": {
+      "get": {
+        "operationId": "get-ibs-cbs-codes",
+        "tags": [
+          "Empresas"
+        ],
+        "summary": "NBS e cClassTrib do código de serviço",
+        "description": "A NBS e a classificação do IBS/CBS (cClassTrib) que a NFS-e da empresa leva para o código de serviço e de onde vêm (informado, cadastro, confirmado ou anexo_viii), com as opções da tabela oficial (Anexo VIII). status a_confirmar (uma opção) ou a_escolher (várias): a empresa ainda não confirmou. A classificação fiscal é do prestador; confira com seu contador.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id da empresa (GET /v1/companies)",
+            "example": "0192f1b0-6c2e-7d10-9a4e-5b8c3d2e1f00",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "Código de serviço (cTribNac, 6 dígitos).",
+            "example": "040101",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "example": {
+                  "service_code": "040101",
+                  "service_description": "Medicina.",
+                  "nbs": {
+                    "status": "a_confirmar",
+                    "value": "123012200",
+                    "source": "anexo_viii",
+                    "options": [
+                      {
+                        "code": "123012200",
+                        "description": "Serviços médicos"
+                      }
+                    ]
+                  },
+                  "class_trib": {
+                    "status": "a_confirmar",
+                    "value": "200029",
+                    "source": "anexo_viii",
+                    "options": [
+                      {
+                        "code": "200029",
+                        "description": null
+                      }
+                    ]
+                  },
+                  "pending": true,
+                  "required": false,
+                  "annex_version": "1.02.00",
+                  "notice": "A classificação fiscal é do prestador; confira com seu contador."
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companies/{id}/ibs-cbs/confirmations": {
+      "get": {
+        "operationId": "list-ibs-cbs-confirmations",
+        "tags": [
+          "Empresas"
+        ],
+        "summary": "NBS e cClassTrib confirmadas",
+        "description": "O histórico das NBS e cClassTrib que a empresa confirmou por código de serviço, a mais recente primeiro. A última de cada código e campo é a que vale.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id da empresa (GET /v1/companies)",
+            "example": "0192f1b0-6c2e-7d10-9a4e-5b8c3d2e1f00",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "0192f3a0-0000-7000-8000-000000000030",
+                      "service_code": "040101",
+                      "field": "nbs",
+                      "value": "123012200",
+                      "annex_version": "1.02.00",
+                      "confirmed_at": "2026-12-24T14:00:00.000Z",
+                      "origin": "api"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "confirm-ibs-cbs-code",
+        "tags": [
+          "Empresas"
+        ],
+        "summary": "Confirmar NBS ou cClassTrib",
+        "description": "Grava a NBS (field nbs) ou a cClassTrib (field class_trib) que a empresa escolheu para o código de serviço, entre as opções da tabela oficial. Confirme a NBS antes da cClassTrib. As próximas notas do código que não informarem nbs_code ou class_trib_code usam o confirmado. Confirmar outro valor grava uma linha nova; o histórico fica.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id da empresa (GET /v1/companies)",
+            "example": "0192f1b0-6c2e-7d10-9a4e-5b8c3d2e1f00",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "service_code": "040101",
+                "field": "nbs",
+                "value": "123012200"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": "0192f3a0-0000-7000-8000-000000000030",
+                  "service_code": "040101",
+                  "field": "nbs",
+                  "value": "123012200",
+                  "annex_version": "1.02.00",
+                  "confirmed_at": "2026-12-24T14:00:00.000Z",
+                  "origin": "api"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/invoices/read": {
       "post": {
         "operationId": "read-invoice",
