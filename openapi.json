@@ -3715,7 +3715,7 @@
           "Notas"
         ],
         "summary": "Emitir nota fiscal ao consumidor (NFC-e)",
-        "description": "Cria a NFC-e e transmite à SEFAZ. Liga a NFC-e da empresa (emits_nfce). Com a aprovação humana ligada, responde 202 com um rascunho pending_approval e não emite.",
+        "description": "Cria a NFC-e e transmite à SEFAZ. Liga a NFC-e da empresa (emits_nfce). A partir de R$ 10.000,00 informe customer.document (CPF ou CNPJ do comprador); a partir de R$ 200.000,00 a venda não sai em NFC-e, use POST /v1/nfe (Ato Conjunto RFB/CGIBS 12/2026). Com a aprovação humana ligada, responde 202 com um rascunho pending_approval e não emite.",
         "security": [
           {
             "apiKey": []
