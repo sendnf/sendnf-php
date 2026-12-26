@@ -3213,7 +3213,8 @@
                   "document": "529.982.247-25",
                   "name": "Maria Silva",
                   "email": "maria@exemplo.com",
-                  "municipal_registration": "1234567"
+                  "municipal_registration": "1234567",
+                  "government_entity": "none"
                 },
                 "intermediary": {
                   "document": "11.444.777/0001-61",
@@ -3350,7 +3351,7 @@
           "Notas"
         ],
         "summary": "Emitir nota fiscal de serviço (NFS-e)",
-        "description": "Cria a NFS-e e transmite. Valores em centavos; iss_rate em centésimos de % (200 = 2%). Retenções só com tomador CNPJ. Se faltar algo da empresa, a nota fica blocked e volta para a fila sozinha quando o dado chega. Com a aprovação humana ligada, responde 202 com um rascunho pending_approval (veja Aprovação humana) e não emite. No modo Teste (nt_test_), quando o ambiente de teste do governo não atende a empresa ou o município, a nota termina SIMULADA por padrão (simulation: \"allow\"). Para receber a falha no lugar, envie \"simulation\": \"never\" no corpo: a nota fica rejected com o código do governo e failure_code (cnc_missing_in_test, municipality_missing_in_test ou registry_missing_in_test) ou, se o governo recusar por outro motivo (inclusive resposta ilegível), government_test_rejected. Como reconhecer uma simulação: simulation = true, simulation_notice preenchido, access_key começando com SIMULACAO- e nfse_number com SIM-, urls.public_query nulo e o evento document.simulated na linha do tempo (GET /v1/documents/{id}/events). Em produção nunca há simulação e o campo é ignorado. Campos opcionais da nota: taker.municipal_registration (inscrição municipal do tomador, só no Brasil e com CPF/CNPJ: de 1 a 15 letras ou números, pontos, traços, barras e espaços são tirados); intermediary (intermediário do serviço, quem intermediou a prestação: document com CPF/CNPJ no Brasil ou nif/no_nif_reason no exterior, name, municipal_registration, email, phone e address; nunca a própria empresa nem o tomador); additional_info (informações complementares, até 2.000 caracteres, quebras de linha viram espaço); order_number (número do pedido do cliente, até 60 caracteres: no Sistema Nacional vai em infoCompl/xPed, no Emissor Nacional com o certificado do escritório vai no campo \"Número do pedido\" da tela, e nas prefeituras como \"Pedido: X\" nas informações complementares ou no fim da discriminação; order_items, os itens desse pedido (até 99, cada um até 60: gItemPed/xItemPed), e document_reference, o documento que subsidia a nota (contrato, chave ou número de outra nota, até 255: docRef), vão do mesmo jeito; acima do limite a nota para, nunca sai cortado; a reference continua só no SendNF). property (imóvel, obrigatório na locação 990301 a 990305): ibge_city_code e units, cada um com cib ou address; se o imóvel alugado tem mais de um dono, property.co_ownership com percent (a parte de quem emite, em %, até 2 casas) e total_amount (o aluguel de todos os donos, em centavos): items é só a parte de quem emite e tem de bater com percent x total_amount; sem co_ownership a nota sai como dono único. partner_shares (salão-parceiro, Lei 12.592/2012; só nos service_code 060101 e 060201, pelo Sistema Nacional; MEI não pode): a cota de cada profissional-parceiro, com cnpj, name, amount (centavos), document_number (ex.: Contrato de parceria 12/2026) e document_date (AAAA-MM-DD, até a competência); a nota sai pelo valor cheio e as cotas com o CNPJ vão nas informações complementares. No Simples Nacional a cota é tirada da receita na declaração mensal (PGDAS-D), e a nota não aceita ISS retido; no Lucro Presumido e Real a cota é deduzida da base do ISS, se a prefeitura onde o ISS é devido admitir. No Sistema Nacional, os campos taker.municipal_registration, intermediary e additional_info vão em toma/IM, interm e infoCompl/xInfComp. Onde a forma de emissão da empresa não leva um deles (por exemplo o portal da Prefeitura de São Paulo com o certificado do escritório), a prévia avisa em warnings (códigos campo_fora_*) e nada é descartado em silêncio.",
+        "description": "Cria a NFS-e e transmite. Valores em centavos; iss_rate em centésimos de % (200 = 2%). Retenções só com tomador CNPJ. Se faltar algo da empresa, a nota fica blocked e volta para a fila sozinha quando o dado chega. Com a aprovação humana ligada, responde 202 com um rascunho pending_approval (veja Aprovação humana) e não emite. No modo Teste (nt_test_), quando o ambiente de teste do governo não atende a empresa ou o município, a nota termina SIMULADA por padrão (simulation: \"allow\"). Para receber a falha no lugar, envie \"simulation\": \"never\" no corpo: a nota fica rejected com o código do governo e failure_code (cnc_missing_in_test, municipality_missing_in_test ou registry_missing_in_test) ou, se o governo recusar por outro motivo (inclusive resposta ilegível), government_test_rejected. Como reconhecer uma simulação: simulation = true, simulation_notice preenchido, access_key começando com SIMULACAO- e nfse_number com SIM-, urls.public_query nulo e o evento document.simulated na linha do tempo (GET /v1/documents/{id}/events). Em produção nunca há simulação e o campo é ignorado. Campos opcionais da nota: taker.municipal_registration (inscrição municipal do tomador, só no Brasil e com CPF/CNPJ: de 1 a 15 letras ou números, pontos, traços, barras e espaços são tirados); intermediary (intermediário do serviço, quem intermediou a prestação: document com CPF/CNPJ no Brasil ou nif/no_nif_reason no exterior, name, municipal_registration, email, phone e address; nunca a própria empresa nem o tomador); additional_info (informações complementares, até 2.000 caracteres, quebras de linha viram espaço); order_number (número do pedido do cliente, até 60 caracteres: no Sistema Nacional vai em infoCompl/xPed, no Emissor Nacional com o certificado do escritório vai no campo \"Número do pedido\" da tela, e nas prefeituras como \"Pedido: X\" nas informações complementares ou no fim da discriminação; order_items, os itens desse pedido (até 99, cada um até 60: gItemPed/xItemPed), e document_reference, o documento que subsidia a nota (contrato, chave ou número de outra nota, até 255: docRef), vão do mesmo jeito; acima do limite a nota para, nunca sai cortado; a reference continua só no SendNF). property (imóvel, obrigatório na locação 990301 a 990305): ibge_city_code e units, cada um com cib ou address; se o imóvel alugado tem mais de um dono, property.co_ownership com percent (a parte de quem emite, em %, até 2 casas) e total_amount (o aluguel de todos os donos, em centavos): items é só a parte de quem emite e tem de bater com percent x total_amount; sem co_ownership a nota sai como dono único. partner_shares (salão-parceiro, Lei 12.592/2012; só nos service_code 060101 e 060201, pelo Sistema Nacional; MEI não pode): a cota de cada profissional-parceiro, com cnpj, name, amount (centavos), document_number (ex.: Contrato de parceria 12/2026) e document_date (AAAA-MM-DD, até a competência); a nota sai pelo valor cheio e as cotas com o CNPJ vão nas informações complementares. No Simples Nacional a cota é tirada da receita na declaração mensal (PGDAS-D), e a nota não aceita ISS retido; no Lucro Presumido e Real a cota é deduzida da base do ISS, se a prefeitura onde o ISS é devido admitir. taker.government_entity (o cliente é órgão público?: federal, state, district, municipal ou none, que quer dizer não é), taker.government_in_person_waiver (true quando a compra foi presencial e com dispensa de licitação) e taker.government_operation_type (quando ele paga: supply_then_payment, payment_then_supply ou concurrent): compra governamental, só com CNPJ no Brasil; os dois últimos só valem com o ente. O ente e o tipo da operação vão juntos na nota (tpEnteGov e tpOper), e quem calcula a redução do IBS/CBS é o governo. Empresa fora do Simples e do MEI: em janeiro e fevereiro de 2027 a prévia avisa o que falta responder (warnings compra_governamental_*) e, a partir da competência 01/03/2027, a nota a órgão público só sai com as três respostas. No Simples Nacional o ente vai na nota junto do grupo IBS/CBS, menos na compra presencial com dispensa, e a nota nunca para por isso; no MEI não vai. No Sistema Nacional, os campos taker.municipal_registration, intermediary e additional_info vão em toma/IM, interm e infoCompl/xInfComp. Onde a forma de emissão da empresa não leva um deles (por exemplo o portal da Prefeitura de São Paulo com o certificado do escritório), a prévia avisa em warnings (códigos campo_fora_*) e nada é descartado em silêncio.",
         "security": [
           {
             "apiKey": []
@@ -3389,7 +3390,8 @@
                   "document": "529.982.247-25",
                   "name": "Maria Silva",
                   "email": "maria@exemplo.com",
-                  "municipal_registration": "1234567"
+                  "municipal_registration": "1234567",
+                  "government_entity": "none"
                 },
                 "intermediary": {
                   "document": "11.444.777/0001-61",
@@ -3896,6 +3898,7 @@
                   "name": "Comercial Exemplo Ltda",
                   "email": "compras@exemplo.com.br",
                   "state_registration": "123456789110",
+                  "government_entity": "none",
                   "address": {
                     "zip": "01310-100",
                     "number": "1000"
@@ -3987,7 +3990,7 @@
           "Notas"
         ],
         "summary": "Emitir NF-e (modelo 55)",
-        "description": "Cria a NF-e e transmite à SEFAZ da UF da empresa. Simples Nacional e MEI. O CFOP troca sozinho para 6xxx quando o destinatário é de outro estado; destinatário, frete, transporte e pagamento vão no corpo. NF-e de entrada (tpNF 0): envie direction \"inbound\", com recipient sendo o fornecedor (pessoa física, produtor rural ou empresa) e CFOP 1xxx (2xxx de outro estado, a troca é automática), por exemplo 1102 compra, 1949 outra entrada. Devolução: direction \"inbound\" e purpose \"return\" com a chave de 44 dígitos da nota devolvida em references (CFOP 1202, por exemplo). A nota de entrada sai sem informação de pagamento. Com e-mail do destinatário, o SendNF envia o DANFE e o XML quando autorizada. Com a aprovação humana ligada, responde 202 com um rascunho pending_approval.",
+        "description": "Cria a NF-e e transmite à SEFAZ da UF da empresa. Simples Nacional e MEI. O CFOP troca sozinho para 6xxx quando o destinatário é de outro estado; destinatário, frete, transporte e pagamento vão no corpo. NF-e de entrada (tpNF 0): envie direction \"inbound\", com recipient sendo o fornecedor (pessoa física, produtor rural ou empresa) e CFOP 1xxx (2xxx de outro estado, a troca é automática), por exemplo 1102 compra, 1949 outra entrada. Devolução: direction \"inbound\" e purpose \"return\" com a chave de 44 dígitos da nota devolvida em references (CFOP 1202, por exemplo). A nota de entrada sai sem informação de pagamento. Com e-mail do destinatário, o SendNF envia o DANFE e o XML quando autorizada. Venda a órgão público: recipient.government_entity (federal, state, district, municipal ou none) e recipient.government_in_person_waiver guardam a resposta na nota; no XML nada muda. Empresa fora do Simples e do MEI: em janeiro e fevereiro de 2027 a nota com o ente informado sai com aviso (warnings compra_governamental_*); para emitir a órgão público a partir de 01/03/2027, fale com o SendNF antes. Com a aprovação humana ligada, responde 202 com um rascunho pending_approval.",
         "security": [
           {
             "apiKey": []
@@ -4028,6 +4031,7 @@
                   "name": "Comercial Exemplo Ltda",
                   "email": "compras@exemplo.com.br",
                   "state_registration": "123456789110",
+                  "government_entity": "none",
                   "address": {
                     "zip": "01310-100",
                     "number": "1000"
@@ -6558,7 +6562,8 @@
                       "document": "529.982.247-25",
                       "name": "Maria Silva",
                       "email": "maria@exemplo.com",
-                      "municipal_registration": "1234567"
+                      "municipal_registration": "1234567",
+                      "government_entity": "none"
                     },
                     "items": [
                       {
@@ -6627,7 +6632,8 @@
                       "document": "529.982.247-25",
                       "name": "Maria Silva",
                       "email": "maria@exemplo.com",
-                      "municipal_registration": "1234567"
+                      "municipal_registration": "1234567",
+                      "government_entity": "none"
                     },
                     "intermediary": {
                       "document": "11.444.777/0001-61",
@@ -6720,7 +6726,8 @@
                   "document": "529.982.247-25",
                   "name": "Maria Silva",
                   "email": "maria@exemplo.com",
-                  "municipal_registration": "1234567"
+                  "municipal_registration": "1234567",
+                  "government_entity": "none"
                 },
                 "items": [
                   {
