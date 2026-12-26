@@ -231,8 +231,9 @@ $sendnf->nfe()->correct($nfe['id'], ['text' => 'Corrigido o endereço de entrega
 
 ## NF-e ABI (venda de imóvel)
 
-Nota fiscal de alienação de bens imóveis (modelo 77). Por enquanto só para contas liberadas: as demais recebem 404. O
-IBS/CBS é você quem informa: o SendNF confere o formato e a conta (valor = base × alíquota, em centavos). Mesmo formato
+Nota fiscal de alienação de bens imóveis (modelo 77). Por enquanto só para contas liberadas: as demais recebem 404. Você
+informa o preço, a classificação e os redutores; se informar também a base e os valores do IBS/CBS, eles têm de bater com a
+conta da nota. Mesmo formato
 do SDK TypeScript: `$sendnf->nfeabi()->preview($venda)` e `$sendnf->nfeabi()->create($venda, idempotencyKey: ..., wait: 25)`.
 
 ## Consultar notas

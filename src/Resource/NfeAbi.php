@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace SendNF\Resource;
 
 /**
- * NF-e ABI (modelo 77, alienação de bens imóveis). Só para contas liberadas: as demais recebem 404. O IBS/CBS é você
- * quem informa; o SendNF confere o formato e a conta (valor = base × alíquota).
+ * NF-e ABI (modelo 77, alienação de bens imóveis). Só para contas liberadas: as demais recebem 404. Você informa
+ * o preço, a classificação e os redutores; valor de IBS/CBS informado tem de bater com a conta da nota.
  *
  * @phpstan-import-type Assessment from \SendNF\Types
  * @phpstan-import-type FiscalDocument from \SendNF\Types
