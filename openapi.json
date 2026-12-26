@@ -158,9 +158,8 @@
                       "complement": null,
                       "neighborhood": "Centro",
                       "city": "São Carlos",
-                      "uf": "SP",
-                      "zip": "13560000",
-                      "ibge_city_code": "3548906"
+                      "state": "SP",
+                      "zip": "13560000"
                     },
                     "email": null,
                     "phone": null,
@@ -237,9 +236,8 @@
                     "complement": null,
                     "neighborhood": "Centro",
                     "city": "São Carlos",
-                    "uf": "SP",
-                    "zip": "13560000",
-                    "ibge_city_code": "3548906"
+                    "state": "SP",
+                    "zip": "13560000"
                   },
                   "email": "financeiro@exemplo.com.br",
                   "phone": null,
@@ -314,10 +312,7 @@
                       {
                         "key": "certificate",
                         "ok": false,
-                        "required_for": [
-                          "nfse",
-                          "nfce"
-                        ],
+                        "required_for": "both",
                         "message": "Envie o certificado digital A1 da empresa (.pfx).",
                         "guide": {
                           "key": "certificate",
@@ -404,9 +399,8 @@
                         "complement": null,
                         "neighborhood": "Centro",
                         "city": "São Carlos",
-                        "uf": "SP",
-                        "zip": "13560000",
-                        "ibge_city_code": "3548906"
+                        "state": "SP",
+                        "zip": "13560000"
                       },
                       "email": "financeiro@exemplo.com.br",
                       "phone": null,
@@ -519,9 +513,8 @@
                           "complement": null,
                           "neighborhood": "Centro",
                           "city": "São Carlos",
-                          "uf": "SP",
-                          "zip": "13560000",
-                          "ibge_city_code": "3548906"
+                          "state": "SP",
+                          "zip": "13560000"
                         },
                         "email": "financeiro@exemplo.com.br",
                         "phone": null,
@@ -596,10 +589,7 @@
                             {
                               "key": "certificate",
                               "ok": false,
-                              "required_for": [
-                                "nfse",
-                                "nfce"
-                              ],
+                              "required_for": "both",
                               "message": "Envie o certificado digital A1 da empresa (.pfx).",
                               "guide": {
                                 "key": "certificate",
@@ -689,9 +679,8 @@
                     "complement": null,
                     "neighborhood": "Centro",
                     "city": "São Carlos",
-                    "uf": "SP",
-                    "zip": "13560000",
-                    "ibge_city_code": "3548906"
+                    "state": "SP",
+                    "zip": "13560000"
                   },
                   "email": "financeiro@exemplo.com.br",
                   "phone": null,
@@ -766,10 +755,7 @@
                       {
                         "key": "certificate",
                         "ok": false,
-                        "required_for": [
-                          "nfse",
-                          "nfce"
-                        ],
+                        "required_for": "both",
                         "message": "Envie o certificado digital A1 da empresa (.pfx).",
                         "guide": {
                           "key": "certificate",
@@ -846,9 +832,8 @@
                     "complement": null,
                     "neighborhood": "Centro",
                     "city": "São Carlos",
-                    "uf": "SP",
-                    "zip": "13560000",
-                    "ibge_city_code": "3548906"
+                    "state": "SP",
+                    "zip": "13560000"
                   },
                   "email": "financeiro@exemplo.com.br",
                   "phone": null,
@@ -923,10 +908,7 @@
                       {
                         "key": "certificate",
                         "ok": false,
-                        "required_for": [
-                          "nfse",
-                          "nfce"
-                        ],
+                        "required_for": "both",
                         "message": "Envie o certificado digital A1 da empresa (.pfx).",
                         "guide": {
                           "key": "certificate",
@@ -1015,9 +997,8 @@
                     "complement": null,
                     "neighborhood": "Centro",
                     "city": "São Carlos",
-                    "uf": "SP",
-                    "zip": "13560000",
-                    "ibge_city_code": "3548906"
+                    "state": "SP",
+                    "zip": "13560000"
                   },
                   "email": "financeiro@exemplo.com.br",
                   "phone": null,
@@ -1213,9 +1194,8 @@
                     "complement": null,
                     "neighborhood": "Centro",
                     "city": "São Carlos",
-                    "uf": "SP",
-                    "zip": "13560000",
-                    "ibge_city_code": "3548906"
+                    "state": "SP",
+                    "zip": "13560000"
                   },
                   "email": "financeiro@exemplo.com.br",
                   "phone": null,
@@ -1290,10 +1270,7 @@
                       {
                         "key": "certificate",
                         "ok": false,
-                        "required_for": [
-                          "nfse",
-                          "nfce"
-                        ],
+                        "required_for": "both",
                         "message": "Envie o certificado digital A1 da empresa (.pfx).",
                         "guide": {
                           "key": "certificate",
@@ -1741,10 +1718,7 @@
                     {
                       "key": "certificate",
                       "ok": false,
-                      "required_for": [
-                        "nfse",
-                        "nfce"
-                      ],
+                      "required_for": "both",
                       "message": "Envie o certificado digital A1 da empresa (.pfx).",
                       "guide": {
                         "key": "certificate",
@@ -2477,9 +2451,8 @@
                       "complement": null,
                       "neighborhood": "Centro",
                       "city": "São Carlos",
-                      "uf": "SP",
-                      "zip": "13560000",
-                      "ibge_city_code": "3548906"
+                      "state": "SP",
+                      "zip": "13560000"
                     }
                   },
                   "service": {
@@ -2568,9 +2541,8 @@
                       "complement": null,
                       "neighborhood": "Centro",
                       "city": "São Carlos",
-                      "uf": "SP",
-                      "zip": "13560000",
-                      "ibge_city_code": "3548906"
+                      "state": "SP",
+                      "zip": "13560000"
                     },
                     "email": "financeiro@exemplo.com.br",
                     "phone": null,
@@ -2645,10 +2617,7 @@
                         {
                           "key": "certificate",
                           "ok": false,
-                          "required_for": [
-                            "nfse",
-                            "nfce"
-                          ],
+                          "required_for": "both",
                           "message": "Envie o certificado digital A1 da empresa (.pfx).",
                           "guide": {
                             "key": "certificate",
@@ -2746,9 +2715,8 @@
                       "complement": null,
                       "neighborhood": "Centro",
                       "city": "São Carlos",
-                      "uf": "SP",
-                      "zip": "13560000",
-                      "ibge_city_code": "3548906"
+                      "state": "SP",
+                      "zip": "13560000"
                     },
                     "email": "financeiro@exemplo.com.br",
                     "phone": null,
@@ -2823,10 +2791,7 @@
                         {
                           "key": "certificate",
                           "ok": false,
-                          "required_for": [
-                            "nfse",
-                            "nfce"
-                          ],
+                          "required_for": "both",
                           "message": "Envie o certificado digital A1 da empresa (.pfx).",
                           "guide": {
                             "key": "certificate",
