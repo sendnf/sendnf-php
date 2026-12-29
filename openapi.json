@@ -195,7 +195,7 @@
           "Empresas"
         ],
         "summary": "Cadastrar empresa",
-        "description": "Cadastra a empresa emitente. Basta o CNPJ: o resto vem da Receita. Aceita external_id (o id dela no seu sistema), metadata e emits_nfce. Sem default_service_code, a resposta traz suggested_services (códigos sugeridos pela atividade/CNAE da empresa, nunca gravados sozinhos) e o item service_trib_code pendente no checklist: grave o escolhido com PATCH. iss_special_regime: \"6\" para sociedade de profissionais (ISS fixo), só fora do Simples e do MEI: a nota sai sem alíquota e sem ISS retido. Chave restrita a uma empresa recebe 403.",
+        "description": "Cadastra a empresa emitente. Basta o CNPJ: o resto vem da Receita. Aceita external_id (o id dela no seu sistema), metadata e emits_nfce. Sem default_service_code, a resposta traz suggested_services (códigos sugeridos pela atividade/CNAE da empresa, nunca gravados sozinhos) e o item service_trib_code pendente no checklist: grave o escolhido com PATCH. iss_special_regime: \"6\" para sociedade de profissionais (ISS fixo), fora do MEI (no Simples a nota sai com o ISS fora do Simples): a nota sai sem alíquota e sem ISS retido. Chave restrita a uma empresa recebe 403.",
         "security": [
           {
             "apiKey": []
