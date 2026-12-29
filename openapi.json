@@ -5627,7 +5627,7 @@
           "Notas"
         ],
         "summary": "Emitir notas em lote por planilha",
-        "description": "Mesmo arquivo da conferência. As linhas válidas entram numa fila e viram NFS-e uma a uma (o PDF e o XML seguem o fluxo normal, com e-mail ao tomador); as inválidas ficam de fora e aparecem em skipped e no arquivo de retorno. Responde 202 na hora com o lote; acompanhe em GET /v1/batches/{id} (ou pelos webhooks de cada nota; a referência de cada linha volta em reference). Em produção a empresa precisa estar liberada e o plano precisa ter notas para o arquivo inteiro. Até 3 lotes em andamento por conta.",
+        "description": "Mesmo arquivo da conferência. As linhas válidas entram numa fila e viram NFS-e uma a uma (o PDF e o XML seguem o fluxo normal, com e-mail ao tomador); as inválidas ficam de fora e aparecem em skipped e no arquivo de retorno. Responde 202 na hora com o lote; acompanhe em GET /v1/batches/{id} (ou pelos webhooks de cada nota; a referência de cada linha volta em reference). Em produção a empresa precisa estar liberada e o plano precisa ter notas para o arquivo inteiro. Até 3 lotes em andamento por conta. Cliente marcado com iss_withheld no cadastro (POST /v1/companies/{id}/takers) sai com o ISS retido, com aviso na linha.",
         "security": [
           {
             "apiKey": []
