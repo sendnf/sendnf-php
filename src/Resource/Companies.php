@@ -12,6 +12,7 @@ namespace SendNF\Resource;
  * @phpstan-import-type ImportedInvoice from \SendNF\Types
  * @phpstan-import-type Certificate from \SendNF\Types
  * @phpstan-import-type Takers from \SendNF\Types
+ * @phpstan-import-type SaveTakersResult from \SendNF\Types
  * @phpstan-import-type OnboardingLink from \SendNF\Types
  */
 final class Companies extends Resource
@@ -108,6 +109,23 @@ final class Companies extends Resource
     public function takers(string $id, array $filters = []): array
     {
         return $this->transport->json('GET', '/v1/companies/' . self::segment($id) . '/takers', null, $filters);
+    }
+
+    /**
+     * Cadastra clientes antes da primeira nota (até 50): só o CNPJ basta; CPF precisa do nome.
+     *
+     * @param array{takers: list<array<string, mixed>>} $input
+     * @return SaveTakersResult
+     */
+    public function saveTakers(string $id, array $input): array
+    {
+        return $this->transport->json('POST', '/v1/companies/' . self::segment($id) . '/takers', $input);
+    }
+
+    /** Tira o cliente do cadastro. As notas já emitidas não mudam. */
+    public function deleteTaker(string $id, string $document): void
+    {
+        $this->transport->json('DELETE', '/v1/companies/' . self::segment($id) . '/takers/' . self::segment($document));
     }
 
     /**

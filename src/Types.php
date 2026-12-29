@@ -53,7 +53,7 @@ namespace SendNF;
  *     contingency: bool,
  *     total: int,
  *     currency: 'BRL',
- *     taker: array{document: string|null, name: string, email: string|null, phone?: string|null}|null,
+ *     taker: array{document: string|null, name: string, email: string|null, cc_emails?: list<string>, phone?: string|null}|null,
  *     items: list<DocumentItem>,
  *     nfe?: array{nature_of_operation: string, recipient: array{document: string, name: string, ...}, freight: int, insurance: int, other_expenses: int, transport: array<string, mixed>|null, additional_info: string|null}|null,
  *     service: array{service_code: string|null, nbs_code: string|null, class_trib_code: string|null, iss_rate: int|null, service_city_code?: string|null, iss_withheld?: bool}|null,
@@ -100,7 +100,8 @@ namespace SendNF;
  * @phpstan-type CompanyList array{data: list<Company>}
  * @phpstan-type ImportedInvoice array{created: bool, applied: list<string>, company: Company, ...}
  * @phpstan-type Certificate array{subject: string, cnpj: string|null, not_before: string, not_after: string}
- * @phpstan-type Takers array{data: list<array{document: string|null, name: string, email: string|null, address: array<string, string|null>|null, last_used_at: string, notes: int}>}
+ * @phpstan-type Takers array{data: list<array{document: string|null, name: string, email: string|null, emails: list<string>, cc_emails: list<string>, address: array<string, string|null>|null, last_used_at: string, notes: int, saved: bool}>}
+ * @phpstan-type SaveTakersResult array{saved: int, failed: int, results: list<array{index: int, document: string|null, status: string, name?: string, error?: array{code: string, message: string, field: string|null}}>}
  * @phpstan-type OnboardingLink array{id: string, object: 'onboarding_link', company_id: string, url: string, token: string, expires_at: string, return_url: string|null}
  * @phpstan-type GoLiveState 'live'|'ready'|'platform_disabled'|'plan_limit'|'needs_test'|'needs_setup'
  * @phpstan-type GoLiveSummary array{

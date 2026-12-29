@@ -1754,8 +1754,8 @@
         "tags": [
           "Empresas"
         ],
-        "summary": "Clientes das notas",
-        "description": "Tomadores das notas da empresa, o mais recente primeiro, com nome, e-mail e endereço da última nota.",
+        "summary": "Clientes da empresa",
+        "description": "Tomadores das notas da empresa e os cadastrados antes da nota (saved true; sem nota ainda, notes é 0 e last_used_at é a data do cadastro), o mais recente primeiro, com nome, e-mail e endereço da última nota, todos os e-mails já usados com ele (emails, o mais recente primeiro, até 20) e as cópias da última nota (cc_emails).",
         "security": [
           {
             "apiKey": []
@@ -1804,14 +1804,162 @@
                       "document": "52998224725",
                       "name": "Maria Silva",
                       "email": "maria@exemplo.com",
+                      "emails": [
+                        "maria@exemplo.com",
+                        "socio@exemplo.com"
+                      ],
+                      "cc_emails": [
+                        "socio@exemplo.com"
+                      ],
                       "address": null,
                       "last_used_at": "2026-10-20T14:32:01.000Z",
-                      "notes": 3
+                      "notes": 3,
+                      "saved": true
                     }
                   ]
                 }
               }
             }
+          },
+          "default": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "save-company-takers",
+        "tags": [
+          "Empresas"
+        ],
+        "summary": "Cadastrar clientes",
+        "description": "Deixa prontos os clientes que recebem as notas, antes da primeira nota: até 50 por chamada. Só o CNPJ basta (nome e endereço vêm da base pública); CPF precisa do nome. Vale no teste e na produção. Cada item é independente e a resposta é 207 com o resultado de cada um. Reenviar atualiza e não apaga o que não veio.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id da empresa (GET /v1/companies)",
+            "example": "0192f1b0-6c2e-7d10-9a4e-5b8c3d2e1f00",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "takers": [
+                  {
+                    "document": "11.222.333/0001-81"
+                  },
+                  {
+                    "document": "529.982.247-25",
+                    "name": "Maria Silva",
+                    "email": "maria@exemplo.com",
+                    "cc_emails": [
+                      "socio@exemplo.com"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "207": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "example": {
+                  "saved": 1,
+                  "failed": 1,
+                  "results": [
+                    {
+                      "index": 0,
+                      "document": "11222333000181",
+                      "status": "saved",
+                      "name": "Exemplo Serviços Ltda"
+                    },
+                    {
+                      "index": 1,
+                      "document": "52998224725",
+                      "status": "error",
+                      "error": {
+                        "code": "invalid_request",
+                        "message": "E-mail inválido.",
+                        "field": "email"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companies/{id}/takers/{document}": {
+      "delete": {
+        "operationId": "delete-company-taker",
+        "tags": [
+          "Empresas"
+        ],
+        "summary": "Tirar cliente do cadastro",
+        "description": "Tira o cliente do cadastro da empresa. As notas já emitidas para ele não mudam.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id da empresa (GET /v1/companies)",
+            "example": "0192f1b0-6c2e-7d10-9a4e-5b8c3d2e1f00",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "document",
+            "in": "path",
+            "required": true,
+            "description": "CPF ou CNPJ do cliente",
+            "example": "52998224725",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Sucesso"
           },
           "default": {
             "description": "Erro",
@@ -2823,6 +2971,71 @@
         }
       }
     },
+    "/v1/lookup/taker/{cnpj}": {
+      "get": {
+        "operationId": "lookup-taker",
+        "tags": [
+          "Empresas"
+        ],
+        "summary": "Dados públicos do cliente (CNPJ)",
+        "description": "Nome, endereço e contato públicos do CNPJ do cliente da nota, para preencher o tomador. O e-mail da Receita costuma ser antigo ou do contador: confirme antes de usar. CNPJ que não está na base volta com found false.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cnpj",
+            "in": "path",
+            "required": true,
+            "description": "CNPJ, só números ou formatado",
+            "example": "11222333000181",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "example": {
+                  "document": "11222333000181",
+                  "found": true,
+                  "active": true,
+                  "name": "Exemplo Serviços Ltda",
+                  "trade_name": "Exemplo",
+                  "email": "contato@exemplo.com.br",
+                  "phone": null,
+                  "address": {
+                    "zip": "13560000",
+                    "street": "Rua das Flores",
+                    "number": "100",
+                    "complement": null,
+                    "neighborhood": "Centro",
+                    "city": "São Carlos",
+                    "uf": "SP",
+                    "ibge_city_code": "3548906"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/lookup/cep/{cep}": {
       "get": {
         "operationId": "lookup-cep",
@@ -3178,6 +3391,9 @@
                   "document": "529.982.247-25",
                   "name": "Maria Silva",
                   "email": "maria@exemplo.com",
+                  "cc_emails": [
+                    "socio@exemplo.com"
+                  ],
                   "municipal_registration": "1234567",
                   "government_entity": "none"
                 },
@@ -3355,6 +3571,9 @@
                   "document": "529.982.247-25",
                   "name": "Maria Silva",
                   "email": "maria@exemplo.com",
+                  "cc_emails": [
+                    "socio@exemplo.com"
+                  ],
                   "municipal_registration": "1234567",
                   "government_entity": "none"
                 },
@@ -3862,6 +4081,9 @@
                   "document": "11.222.333/0001-81",
                   "name": "Comercial Exemplo Ltda",
                   "email": "compras@exemplo.com.br",
+                  "cc_emails": [
+                    "financeiro@exemplo.com.br"
+                  ],
                   "state_registration": "123456789110",
                   "government_entity": "none",
                   "address": {
@@ -3995,6 +4217,9 @@
                   "document": "11.222.333/0001-81",
                   "name": "Comercial Exemplo Ltda",
                   "email": "compras@exemplo.com.br",
+                  "cc_emails": [
+                    "financeiro@exemplo.com.br"
+                  ],
                   "state_registration": "123456789110",
                   "government_entity": "none",
                   "address": {
@@ -6527,6 +6752,9 @@
                       "document": "529.982.247-25",
                       "name": "Maria Silva",
                       "email": "maria@exemplo.com",
+                      "cc_emails": [
+                        "socio@exemplo.com"
+                      ],
                       "municipal_registration": "1234567",
                       "government_entity": "none"
                     },
@@ -6597,6 +6825,9 @@
                       "document": "529.982.247-25",
                       "name": "Maria Silva",
                       "email": "maria@exemplo.com",
+                      "cc_emails": [
+                        "socio@exemplo.com"
+                      ],
                       "municipal_registration": "1234567",
                       "government_entity": "none"
                     },
@@ -6691,6 +6922,9 @@
                   "document": "529.982.247-25",
                   "name": "Maria Silva",
                   "email": "maria@exemplo.com",
+                  "cc_emails": [
+                    "socio@exemplo.com"
+                  ],
                   "municipal_registration": "1234567",
                   "government_entity": "none"
                 },
