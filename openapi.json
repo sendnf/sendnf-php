@@ -1762,7 +1762,7 @@
           "Empresas"
         ],
         "summary": "Clientes da empresa",
-        "description": "Tomadores das notas da empresa e os cadastrados antes da nota (saved true; sem nota ainda, notes é 0 e last_used_at é a data do cadastro), o mais recente primeiro, com nome, e-mail e endereço da última nota, todos os e-mails já usados com ele (emails, o mais recente primeiro, até 20) e as cópias da última nota (cc_emails).",
+        "description": "Tomadores das notas da empresa e os cadastrados antes da nota (saved true; sem nota ainda, notes é 0 e last_used_at é a data do cadastro), o mais recente primeiro, com nome, e-mail e endereço da última nota, todos os e-mails já usados com ele (emails, o mais recente primeiro, até 20) e as cópias da última nota (cc_emails). iss_withheld diz se o cliente retém o ISS, conforme o cadastro (null = não definido), e services traz, por serviço, se o ISS foi retido na última NFS-e autorizada para ele (até 20). São informação: a nota leva o que vier em retentions.",
         "security": [
           {
             "apiKey": []
@@ -1821,7 +1821,14 @@
                       "address": null,
                       "last_used_at": "2026-10-20T14:32:01.000Z",
                       "notes": 3,
-                      "saved": true
+                      "saved": true,
+                      "iss_withheld": null,
+                      "services": [
+                        {
+                          "service_code": "010701",
+                          "iss_withheld": true
+                        }
+                      ]
                     }
                   ]
                 }
@@ -1846,7 +1853,7 @@
           "Empresas"
         ],
         "summary": "Cadastrar clientes",
-        "description": "Deixa prontos os clientes que recebem as notas, antes da primeira nota: até 50 por chamada. Só o CNPJ basta (nome e endereço vêm da base pública); CPF precisa do nome. Vale no teste e na produção. Cada item é independente e a resposta é 207 com o resultado de cada um. Reenviar atualiza e não apaga o que não veio.",
+        "description": "Deixa prontos os clientes que recebem as notas, antes da primeira nota: até 50 por chamada. Só o CNPJ basta (nome e endereço vêm da base pública); CPF precisa do nome. Vale no teste e na produção. Cada item é independente e a resposta é 207 com o resultado de cada um. Reenviar atualiza e não apaga o que não veio. iss_withheld (só CNPJ) guarda se o cliente retém o ISS; null limpa.",
         "security": [
           {
             "apiKey": []
@@ -1871,7 +1878,8 @@
               "example": {
                 "takers": [
                   {
-                    "document": "11.222.333/0001-81"
+                    "document": "11.222.333/0001-81",
+                    "iss_withheld": true
                   },
                   {
                     "document": "529.982.247-25",
