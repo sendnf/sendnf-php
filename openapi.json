@@ -9678,7 +9678,7 @@
                       "minimum_companies": 0,
                       "minimum": null,
                       "price_table": "2027-02",
-                      "annual_price": null,
+                      "annual_price": 42240,
                       "per_company_tiers": null,
                       "companies": 1,
                       "included_documents": 100,
