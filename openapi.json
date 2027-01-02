@@ -9656,7 +9656,7 @@
                       "included_companies": 0,
                       "minimum_companies": 0,
                       "minimum": null,
-                      "price_table": "2027-02",
+                      "price_table": "2027-03",
                       "annual_price": 63744,
                       "per_company_tiers": null,
                       "companies": 1,
@@ -9677,11 +9677,11 @@
                       "included_companies": 0,
                       "minimum_companies": 0,
                       "minimum": null,
-                      "price_table": "2027-02",
+                      "price_table": "2027-03",
                       "annual_price": 42240,
                       "per_company_tiers": null,
                       "companies": 1,
-                      "included_documents": 100,
+                      "included_documents": 0,
                       "included_per_company": false,
                       "overage": 11,
                       "overage_tiers": null,
@@ -9692,7 +9692,7 @@
                       },
                       "office_company_tiers": null,
                       "maximum": null,
-                      "description": "Para o comércio, um CNPJ: 500 NFC-e e 100 NF-e por mês. R$ 0,03 por NFC-e extra e R$ 0,11 por NF-e extra. NFS-e fica fora do pacote: R$ 0,11 cada."
+                      "description": "Para o comércio, um CNPJ: 500 NFC-e por mês e R$ 0,03 por NFC-e extra. NF-e e NFS-e ficam fora do pacote: R$ 0,11 cada."
                     },
                     {
                       "key": "office",
@@ -9702,7 +9702,7 @@
                       "included_companies": 3,
                       "minimum_companies": 3,
                       "minimum": null,
-                      "price_table": "2027-02",
+                      "price_table": "2027-03",
                       "annual_price": null,
                       "per_company_tiers": null,
                       "companies": null,
@@ -9726,7 +9726,41 @@
                         }
                       ],
                       "maximum": null,
-                      "description": "R$ 83,90 por mês com até 3 CNPJs, R$ 27,90 por CNPJ do 4º ao 10º, R$ 4,20 do 11º ao 100º e R$ 2,20 do 101º em diante. 100 notas por CNPJ e R$ 0,07 por nota extra. Para contadores e para softwares que emitem pelos clientes."
+                      "description": "R$ 83,90 por mês com até 3 CNPJs, R$ 27,90 por CNPJ do 4º ao 10º, R$ 4,20 do 11º ao 100º e R$ 2,20 do 101º em diante. 100 notas por CNPJ e R$ 0,07 por nota extra. Para contadores."
+                    },
+                    {
+                      "key": "software",
+                      "name": "Software",
+                      "price": 8390,
+                      "per_company": 2790,
+                      "included_companies": 3,
+                      "minimum_companies": 10,
+                      "minimum": null,
+                      "price_table": "2027-03",
+                      "annual_price": null,
+                      "per_company_tiers": null,
+                      "companies": null,
+                      "included_documents": 100,
+                      "included_per_company": true,
+                      "overage": 7,
+                      "overage_tiers": null,
+                      "nfce": null,
+                      "office_company_tiers": [
+                        {
+                          "up_to": 10,
+                          "unit_amount": 2790
+                        },
+                        {
+                          "up_to": 100,
+                          "unit_amount": 420
+                        },
+                        {
+                          "up_to": null,
+                          "unit_amount": 220
+                        }
+                      ],
+                      "maximum": null,
+                      "description": "R$ 279,20 por mês com até 10 CNPJs de clientes, R$ 4,20 por CNPJ do 11º ao 100º e R$ 2,20 do 101º em diante. 100 notas por CNPJ e R$ 0,07 por nota extra. Para sistemas que emitem pelos clientes."
                     }
                   ]
                 }
